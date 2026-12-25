@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sp-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拆开就会笑 · 一份只给你的开心盲盒</title>
+<meta name="description" content="一份只给你的开心盲盒，12 张小开心，点开就能拆。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="拆开就会笑 · 一份只给你的开心盲盒">
+<meta property="og:description" content="有人给你寄了一盒开心，点开拆拆看 🎁">
+<meta property="og:image" content="https://workbuddy-space-static.codebuddy.work/image/TCdlDa97x16VFfpeZ8cHu3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --accent:#e05a47;
+  --accent2:#f2a93b;
+  --accent3:#5c9e84;
+  --bg:#fff9f1;
+  --panel:#fffdf9;
+  --ink:#2c2623;
+  --muted:#8b7d74;
+  --line:rgba(90,66,52,.12);
+  --shadow:0 16px 48px rgba(112,74,48,.10),0 2px 8px rgba(112,74,48,.05);
+  --radius:22px;
+  --font-cn:"Noto Serif SC","Songti SC",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font-num:"Outfit",var(--font-body);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto}
+button,input{font:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ambient background */
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient::before,.ambient::after{content:"";position:absolute;border-radius:50%;filter:blur(64px);opacity:.55}
+.ambient::before{width:62vw;height:62vw;max-width:520px;max-height:520px;top:-16vw;right:-14vw;
+  background:radial-gradient(circle at 40% 40%,#ffd9b8 0%,rgba(255,217,184,0) 72%)}
+.ambient::after{width:58vw;height:58vw;max-width:480px;max-height:480px;bottom:-18vw;left:-16vw;
+  background:radial-gradient(circle at 60% 50%,#d8ece1 0%,rgba(216,236,225,0) 72%)}
+.grain{position:absolute;inset:0;opacity:.28;
+  background-image:radial-gradient(rgba(120,86,60,.13) .6px,transparent .6px);
+  background-size:14px 14px}
+
+/* stage */
+.stage{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:20px 24px calc(32px + env(safe-area-inset-bottom));min-height:100vh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 16px}
+.brand{font-family:var(--font-num);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand b{color:var(--accent);font-weight:700}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  display:grid;place-items:center;font-size:19px;box-shadow:0 2px 8px rgba(112,74,48,.05);transition:transform .2s,border-color .2s}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn:active{transform:scale(.92)}
+
+/* cover */
+.cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 0 24px}
+.eyebrow{font-family:var(--font-num);font-size:12px;letter-spacing:.24em;color:var(--accent);margin:0 0 16px;font-weight:700}
+.hero{font-family:var(--font-cn);font-weight:700;font-size:clamp(44px,11vw,68px);line-height:1.12;letter-spacing:-.03em;margin:0;color:var(--ink)}
+.hero .dot{color:var(--accent)}
+.sub{margin:16px 0 0;font-size:15px;color:var(--muted);letter-spacing:.02em}
+.sub strong{color:var(--accent);font-weight:600}
+
+.box-wrap{position:relative;width:min(76vw,280px);aspect-ratio:1;margin:28px auto 26px;display:grid;place-items:center;cursor:pointer}
+.box-wrap svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 28px rgba(146,84,52,.16))}
+.box-wrap .lid{transform-origin:50% 92%;transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .4s ease .18s}
+.box-wrap .glow{animation:float 3.6s ease-in-out infinite}
+.box-wrap:hover .glow{animation-duration:2.2s}
+.box-wrap.opening .lid{transform:translateY(-86px) rotate(-19deg);opacity:0}
+.box-wrap.opening .rays{opacity:1;transform:scale(1)}
+.rays{opacity:0;transform:scale(.6);transform-origin:center;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.9,.25,1)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.cta{min-height:52px;padding:0 36px;border-radius:999px;background:var(--accent);color:#fff;font-size:16px;font-weight:600;
+  letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 10px 26px rgba(224,90,71,.28);transition:transform .2s cubic-bezier(.2,.9,.25,1),box-shadow .2s,background .2s}
+.cta:hover{background:#d24d3a;box-shadow:0 14px 32px rgba(224,90,71,.34)}
+.cta:active{transform:scale(.96)}
+.cta[disabled]{opacity:.6;pointer-events:none}
+.cta .arrow{font-family:var(--font-num);font-size:18px}
+.hint{margin:18px 0 0;font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+/* reveal */
+.reveal{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0 24px}
+.reveal[hidden],.cover[hidden],.modal[hidden],.toast[hidden]{display:none}
+.ticket{position:relative;width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:32px 26px 26px;overflow:hidden;
+  transform:perspective(900px) rotateY(90deg) scale(.9);opacity:0;
+  transition:transform .62s cubic-bezier(.2,.9,.25,1),opacity .35s ease}
+.ticket.show{transform:perspective(900px) rotateY(0) scale(1);opacity:1}
+.ticket::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(120deg,var(--accent),var(--accent2))}
+.ticket::after{content:"";position:absolute;top:0;bottom:0;left:-9px;width:18px;
+  background-image:radial-gradient(circle,var(--bg) 5px,transparent 5.5px);background-size:18px 18px}
+.ticket-meta{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-num);
+  font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:20px}
+.ticket-tag{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700}
+.ticket-icon{font-size:clamp(34px,8vw,46px);line-height:1;margin:0 0 14px}
+.ticket-title{font-family:var(--font-cn);font-size:clamp(24px,6vw,30px);line-height:1.3;letter-spacing:-.02em;margin:0 0 14px;color:var(--ink)}
+.ticket-body{font-size:15px;line-height:1.85;color:#4c423c;margin:0}
+.ticket-divider{border:0;border-top:1px dashed rgba(90,66,52,.18);margin:24px 0 16px}
+.ticket-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+.stamp{width:52px;height:52px;border:2px solid var(--accent);border-radius:50%;color:var(--accent);
+  display:grid;place-items:center;font-family:var(--font-cn);font-size:11px;line-height:1.25;text-align:center;
+  transform:rotate(-14deg);opacity:.78;flex:none}
+.reveal-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.ghost-btn{min-height:50px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  font-size:14px;font-weight:500;color:var(--ink);transition:transform .2s,border-color .2s}
+.ghost-btn:hover{border-color:var(--accent)}
+.ghost-btn:active{transform:scale(.96)}
+
+.collection{width:100%;max-width:360px;margin-top:30px;padding:18px 20px;border-radius:16px;background:rgba(255,253,249,.7);border:1px solid var(--line)}
+.collection-head{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.collection-head strong{font-family:var(--font-num);font-size:18px;color:var(--accent)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dot{flex:1 0 14px;max-width:26px;aspect-ratio:1;border-radius:50%;background:rgba(90,66,52,.08);border:1px solid transparent;transition:background .3s,transform .3s}
+.dot.got{background:var(--accent2);transform:scale(1.06)}
+.dot.got.secret{background:var(--accent3)}
+.collection-note{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+
+.footer{text-align:center;font-size:12px;color:var(--muted);padding-top:20px;letter-spacing:.04em}
+.footer span{color:var(--accent);font-weight:600}
+
+/* share extras */
+.cover-extras{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.mini-btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  font-size:13px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 2px 8px rgba(112,74,48,.04);transition:transform .2s,border-color .2s}
+.mini-btn:hover{border-color:var(--accent)}
+.mini-btn:active{transform:scale(.96)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(44,38,35,.46);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.sheet[hidden]{display:none}
+.sheet-card{width:100%;max-width:340px;background:var(--panel);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.sheet-card img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.sheet-tip{margin:12px 4px 4px;font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+.sheet-actions{display:flex;gap:10px;margin-top:14px}
+.sheet-actions .cta,.sheet-actions .ghost-btn{flex:1;padding:0 10px;min-height:44px;font-size:13px;text-decoration:none}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(44,38,35,.42);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.modal-card{width:100%;max-width:360px;background:var(--panel);border-radius:var(--radius);padding:26px 24px 22px;box-shadow:var(--shadow)}
+.modal-card h2{font-family:var(--font-cn);font-size:20px;margin:0 0 6px}
+.modal-card p{font-size:13px;color:var(--muted);margin:0 0 20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:.04em}
+.field input{width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.modal-actions{display:flex;gap:10px;margin-top:22px}
+.modal-actions .cta,.modal-actions .ghost-btn{flex:1;padding:0 12px;min-height:46px;font-size:14px}
+
+/* toast + confetti */
+.toast{position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:15}
+@media (max-width:640px){
+  .stage{padding:16px 18px calc(24px + env(safe-area-inset-bottom))}
+  .ticket{padding:28px 22px 22px}
+  .dots{gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="grain"></div></div>
+<canvas id="confetti"></canvas>
+
+<main class="stage">
+  <header class="topbar">
+    <div class="brand"><b>拆开就会笑</b> · HAPPY BOX</div>
+    <button id="settingsBtn" class="icon-btn" aria-label="定制收件人与署名" title="定制">✎</button>
+  </header>
+
+  <section id="cover" class="cover">
+    <p class="eyebrow">A LITTLE BOX FOR YOU</p>
+    <h1 class="hero">拆开<br>就会笑<span class="dot">.</span></h1>
+    <p class="sub">一份只给 <strong id="toName">你</strong> 的开心盲盒</p>
+
+    <div class="box-wrap" id="boxWrap" role="button" tabindex="0" aria-label="拆开盲盒">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <g class="rays">
+          <path d="M120 10 L126 34 L114 34 Z" fill="#f2a93b"/>
+          <path d="M210 52 L190 68 L182 57 Z" fill="#e05a47"/>
+          <path d="M30 52 L58 57 L50 68 Z" fill="#5c9e84"/>
+          <path d="M226 132 L202 128 L204 116 Z" fill="#f2a93b"/>
+          <path d="M14 132 L36 116 L38 128 Z" fill="#e05a47"/>
+          <circle cx="176" cy="30" r="4" fill="#5c9e84"/>
+          <circle cx="62" cy="28" r="3" fill="#e05a47"/>
+        </g>
+        <g class="glow">
+          <rect x="42" y="106" width="156" height="106" rx="14" fill="#f6c58f"/>
+          <rect x="42" y="106" width="156" height="106" rx="14" fill="none" stroke="#e8a96a" stroke-width="2"/>
+          <rect x="108" y="106" width="24" height="106" fill="#e05a47"/>
+          <path d="M42 158 H198" stroke="#e05a47" stroke-width="16"/>
+          <g class="lid">
+            <rect x="30" y="76" width="180" height="38" rx="11" fill="#ffe1bb"/>
+            <rect x="30" y="76" width="180" height="38" rx="11" fill="none" stroke="#e8b681" stroke-width="2"/>
+            <rect x="108" y="76" width="24" height="38" fill="#e05a47"/>
+            <path d="M120 76 C96 76 86 56 100 50 C110 46 118 58 120 76 Z" fill="#e05a47"/>
+            <path d="M120 76 C144 76 154 56 140 50 C130 46 122 58 120 76 Z" fill="#e05a47"/>
+            <circle cx="120" cy="74" r="9" fill="#f2a93b"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <button id="openBtn" class="cta">现在拆开它 <span class="arrow">→</span></button>
+    <div class="cover-extras">
+      <button id="posterBtn" class="mini-btn">🖼️ 邀请函海报</button>
+      <button id="inviteBtn" class="mini-btn">💬 复制邀请话术</button>
+    </div>
+    <p class="hint">里面藏着 12 张小开心 · 拆过会被悄悄收好</p>
+  </section>
+
+  <section id="reveal" class="reveal" hidden>
+    <article class="ticket" id="ticket">
+      <div class="ticket-meta"><span id="ticketNo">NO.01 / 12</span><span class="ticket-tag" id="ticketTag">夸夸券</span></div>
+      <div class="ticket-icon" id="ticketIcon">🌤️</div>
+      <h2 class="ticket-title" id="ticketTitle">今天也超厉害</h2>
+      <p class="ticket-body" id="ticketBody">不用比谁更努力，你光是好好走到今天，就已经很值得被夸一句了。</p>
+      <hr class="ticket-divider">
+      <div class="ticket-foot">
+        <span>致 <b id="ticketTo">你</b> · 来自 <b id="ticketFrom">一个惦记你的人</b></span>
+        <div class="stamp">开心<br>认证</div>
+      </div>
+    </article>
+
+    <div class="reveal-actions">
+      <button id="againBtn" class="cta">再来一盒 <span class="arrow">↻</span></button>
+      <button id="copyBtn" class="ghost-btn">复制一句话回赠</button>
+    </div>
+
+    <div class="collection">
+      <div class="collection-head"><span>开心收集册</span><strong id="countText">0 / 12</strong></div>
+      <div class="dots" id="dots" aria-label="已收集的开心卡"></div>
+      <p class="collection-note" id="collectionNote">慢慢拆，集齐 12 张有隐藏彩蛋。</p>
+    </div>
+  </section>
+
+  <footer class="footer">来自 <span id="fromName">一个惦记你的人</span> · 愿你今天也被好好对待</footer>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <img id="posterImg" src="https://workbuddy-space-static.codebuddy.work/image/TCdlDa97x16VFfpeZ8cHu3.jpg" alt="拆开就会笑邀请函海报" width="1080" height="1480">
+    <p class="sheet-tip">长按图片保存，发微信给 TA；TA 长按识别图中二维码即可拆盒</p>
+    <div class="sheet-actions">
+      <a id="downloadPoster" class="cta" href="https://workbuddy-space-static.codebuddy.work/image/TCdlDa97x16VFfpeZ8cHu3.jpg" download="拆开就会笑-邀请函.jpg">保存海报</a>
+      <button id="sheetCopyBtn" class="ghost-btn">复制话术</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card">
+    <h2>定制这份盲盒</h2>
+    <p>改完只保存在这台手机上，发链接给 TA 时会自动带上。</p>
+    <div class="field"><label for="toInput">收件人称呼</label><input id="toInput" maxlength="20" placeholder="比如：小橘子"></div>
+    <div class="field"><label for="fromInput">你的署名</label><input id="fromInput" maxlength="20" placeholder="比如：一直惦记你的人"></div>
+    <div class="modal-actions">
+      <button id="saveBtn" class="cta">保存</button>
+      <button id="closeBtn" class="ghost-btn">取消</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+  var CARDS = [
+    {tag:"夸夸券",icon:"🌤️",title:"今天也超厉害",body:"不用比谁更努力，你光是好好走到今天，就已经很值得被夸一句了。"},
+    {tag:"暖手券",icon:"🧣",title:"周末，理直气壮不出手",body:"老话讲「一九二九不出手」，天冷把手揣进兜里，也顺手把忙不完的事先搁一搁。这个周末捧杯热乎的，什么都不伸手，也很好。"},
+    {tag:"取暖梗",icon:"🍠",title:"赛博取暖已到账",body:"天冷了，先隔着屏幕给你放个小太阳和一只烤红薯。古有望梅止渴，今有望煤取暖，暖不暖不知道，逗你笑一下是本分。"},
+    {tag:"新岁券",icon:"🗓️",title:"给新年留一盏暖灯",body:"过了这周末，日历就要翻到新的一页啦。没做完的清单不用硬凑满分，把今天这份好心情打包带过去，新年就已经亮堂堂地开场。"},
+    {tag:"投喂券",icon:"🥟",title:"冬至这碗热乎的",body:"冬至刚过，北方吃饺子、南方煮汤圆，图的都是一口热乎。凭此券兑换你最爱那碗，趁热吃；过了冬至，白天一天比一天长，开心也是。"},
+    {tag:"消寒券",icon:"🌸",title:"今天替你染一瓣",body:"冬至起数九，古人每天给素梅染一瓣，染满八十一瓣，春天就到了。今天这一瓣我替你染好，慢慢来，暖意会一点点回来。"},
+    {tag:"勇气包",icon:"🦊",title:"你比想象中扛得住",body:"那些没说出口的委屈、硬撑过去的时刻，都算数。给现在的自己鼓个掌吧。"},
+    {tag:"彩虹屁",icon:"🌈",title:"认真夸你三句",body:"第一句：你笑起来很好看。第二句：你讲话让人安心。第三句：有你在，日子会亮一点。"},
+    {tag:"免单券",icon:"☁️",title:"今日烦恼全免",body:"所有「算了没关系」都作废，今天你有权把不爽说出口，我负责认真听完。"},
+    {tag:"摸头券",icon:"🐱",title:"允许被宠一下",body:"乖，今天不用当大人，也不用照顾谁的情绪。轮到你被好好放在心上了。"},
+    {tag:"长夜信",icon:"🕯️",title:"最长的一夜已过去",body:"冬至那晚是一年里最长的夜，从那天起，白天就一天比一天长。今晚早点睡，没想通的事，留给渐长的日光吧。"},
+    {tag:"彩蛋券",icon:"🎁",title:"终极开心大奖",body:"集齐 12 张的你解锁了隐藏款：不管世界今天怎么对待你，我这边永远站你这边。"}
+  ];
+  var KEY_SEEN = "happybox_seen_v1", KEY_TO = "happybox_to_v1", KEY_FROM = "happybox_from_v1";
+  var DEFAULT_TO = "你", DEFAULT_FROM = "一个惦记你的人";
+  var $ = function(id){ return document.getElementById(id); };
+  var seen = [], toName = DEFAULT_TO, fromName = DEFAULT_FROM, current = 0, busy = false;
+
+  function safeRead(k, fallback){ try{ return localStorage.getItem(k) || fallback; }catch(e){ return fallback; } }
+  function safeWrite(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  try{ var raw = JSON.parse(safeRead(KEY_SEEN, "[]")); if(Array.isArray(raw)){ seen = raw.filter(function(n){return typeof n==="number" && n>=0 && n<11;}); } }catch(e){ seen = []; }
+  toName = safeRead(KEY_TO, DEFAULT_TO);
+  fromName = safeRead(KEY_FROM, DEFAULT_FROM);
+
+  function applyNames(){
+    $("toName").textContent = toName;
+    $("fromName").textContent = fromName;
+    $("ticketTo").textContent = toName;
+    $("ticketFrom").textContent = fromName;
+  }
+  function showToast(msg){
+    var el = $("toast"); el.textContent = msg; el.hidden = false;
+    clearTimeout(el._t); el._t = setTimeout(function(){ el.hidden = true; }, 2200);
+  }
+
+  /* confetti */
+  var canvas = $("confetti"), ctx = canvas.getContext("2d"), parts = [], raf = 0;
+  function resize(){ canvas.width = window.innerWidth * devicePixelRatio; canvas.height = window.innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+  resize(); window.addEventListener("resize", resize);
+  function burst(){
+    var colors = ["#e05a47","#f2a93b","#5c9e84","#f6c58f","#e9859a"];
+    var cx = window.innerWidth/2, cy = window.innerHeight*0.42;
+    for(var i=0;i<70;i++){
+      parts.push({x:cx,y:cy,vx:(Math.random()-.5)*13,vy:-Math.random()*12-4,g:.32,
+        w:5+Math.random()*6,h:7+Math.random()*8,rot:Math.random()*6,vr:(Math.random()-.5)*.3,
+        c:colors[i%colors.length],life:1});
+    }
+    if(!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick(){
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    for(var i=parts.length-1;i>=0;i--){
+      var p = parts[i]; p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .011;
+      if(p.life<=0 || p.y>window.innerHeight+40){ parts.splice(i,1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.max(0,p.life); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    }
+    if(parts.length) raf = requestAnimationFrame(tick); else { raf = 0; ctx.clearRect(0,0,window.innerWidth,window.innerHeight); }
+  }
+
+  /* tiny chime */
+  var audioCtx = null;
+  function chime(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      audioCtx = audioCtx || new AC();
+      var notes = [523.25,659.25,783.99,1046.5];
+      notes.forEach(function(f,i){
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + i*.08;
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.09,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.32);
+        o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+.34);
+      });
+    }catch(e){}
+  }
+
+  function renderDots(){
+    var box = $("dots"); box.textContent = "";
+    for(var i=0;i<12;i++){
+      var d = document.createElement("span");
+      d.className = "dot" + (seen.indexOf(i)>=0 ? " got" : "") + (i===11 && seen.indexOf(11)>=0 ? " secret" : "");
+      box.appendChild(d);
+    }
+    $("countText").textContent = seen.length + " / 12";
+    $("collectionNote").textContent = seen.length>=12
+      ? "全部集齐啦！隐藏款也拆到了，这份开心归你独有。"
+      : (seen.length>=8 ? "快集齐了，最后几张说不定藏着惊喜。" : "慢慢拆，集齐 12 张有隐藏彩蛋。");
+  }
+
+  function revealCard(idx){
+    var c = CARDS[idx]; current = idx;
+    $("ticketNo").textContent = "NO." + (idx+1 < 10 ? "0" : "") + (idx+1) + " / 12";
+    $("ticketTag").textContent = c.tag;
+    $("ticketIcon").textContent = c.icon;
+    $("ticketTitle").textContent = c.title;
+    $("ticketBody").textContent = c.body;
+    var t = $("ticket"); t.classList.remove("show");
+    void t.offsetWidth;
+    requestAnimationFrame(function(){ t.classList.add("show"); });
+    renderDots();
+    chime();
+    if(idx===11){ burst(); setTimeout(burst, 420); }
+    else burst();
+  }
+
+  function pickIndex(){
+    var left = [];
+    for(var i=0;i<11;i++){ if(seen.indexOf(i)<0) left.push(i); }
+    if(left.length) return left[Math.floor(Math.random()*left.length)];
+    if(seen.indexOf(11)<0) return 11;
+    return Math.floor(Math.random()*11);
+  }
+
+  function openBox(){
+    if(busy) return; busy = true;
+    var box = $("boxWrap"), btn = $("openBtn");
+    btn.disabled = true;
+    box.classList.add("opening");
+    setTimeout(function(){
+      $("cover").hidden = true;
+      $("reveal").hidden = false;
+      var idx = pickIndex();
+      if(seen.indexOf(idx)<0){ seen.push(idx); safeWrite(KEY_SEEN, JSON.stringify(seen)); }
+      revealCard(idx);
+      busy = false; btn.disabled = false;
+    }, 520);
+  }
+
+  function again(){
+    if(busy) return; busy = true;
+    var t = $("ticket"); t.classList.remove("show");
+    setTimeout(function(){
+      var idx = pickIndex();
+      if(seen.indexOf(idx)<0){ seen.push(idx); safeWrite(KEY_SEEN, JSON.stringify(seen)); }
+      revealCard(idx);
+      busy = false;
+    }, 220);
+  }
+
+  $("openBtn").addEventListener("click", openBox);
+  $("boxWrap").addEventListener("click", openBox);
+  $("boxWrap").addEventListener("keydown", function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openBox(); } });
+  $("againBtn").addEventListener("click", again);
+  $("copyBtn").addEventListener("click", function(){
+    var c = CARDS[current];
+    var msg = "「" + c.title + "」" + c.body + " —— 来自" + fromName + "的开心盲盒";
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(function(){ showToast("已复制，可以发回给 TA 啦"); },function(){ showToast("长按卡片截图，也能把开心存下来"); });
+    } else showToast("长按卡片截图，也能把开心存下来");
+  });
+
+  /* share packaging */
+  var SHARE_URL = "https://workbuddy.link/p/991FhVBmRnOHNMxFhjHpEZ";
+  function inviteText(){
+    return "给你寄了一盒开心 🎁 叫「拆开就会笑」，里面藏了 12 张小卡片，点开就能拆～\n" + SHARE_URL;
+  }
+  function copyInvite(){
+    var msg = inviteText();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(function(){ showToast("邀请话术已复制，连链接一起发就好"); },function(){ showToast("可保存海报发给 TA，长按二维码即可拆盒"); });
+    } else showToast("可保存海报发给 TA，长按二维码即可拆盒");
+  }
+  $("posterBtn").addEventListener("click", function(){ $("sheet").hidden = false; });
+  $("sheet").addEventListener("click", function(e){ if(e.target === $("sheet")) $("sheet").hidden = true; });
+  $("downloadPoster").addEventListener("click", function(){ showToast("长按海报图片保存到相册，再发微信"); });
+  $("inviteBtn").addEventListener("click", copyInvite);
+  $("sheetCopyBtn").addEventListener("click", copyInvite);
+
+  /* customization */
+  function openModal(){ $("toInput").value = toName; $("fromInput").value = fromName; $("modal").hidden = false; }
+  function closeModal(){ $("modal").hidden = true; }
+  $("settingsBtn").addEventListener("click", openModal);
+  $("closeBtn").addEventListener("click", closeModal);
+  $("modal").addEventListener("click", function(e){ if(e.target === $("modal")) closeModal(); });
+  $("saveBtn").addEventListener("click", function(){
+    toName = $("toInput").value.trim() || DEFAULT_TO;
+    fromName = $("fromInput").value.trim() || DEFAULT_FROM;
+    safeWrite(KEY_TO, toName); safeWrite(KEY_FROM, fromName);
+    applyNames(); closeModal(); showToast("已定制好，发链接给 TA 吧");
+  });
+
+  applyNames(); renderDots();
+})();
+</script>
+</body>
+</html>
