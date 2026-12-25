@@ -299,7 +299,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 
   function safeRead(k, fallback){ try{ return localStorage.getItem(k) || fallback; }catch(e){ return fallback; } }
   function safeWrite(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
-  try{ var raw = JSON.parse(safeRead(KEY_SEEN, "[]")); if(Array.isArray(raw)){ seen = raw.filter(function(n){return typeof n==="number" && n>=0 && n<11;}); } }catch(e){ seen = []; }
+  try{ var raw = JSON.parse(safeRead(KEY_SEEN, "[]")); if(Array.isArray(raw)){ seen = raw.filter(function(n){return typeof n==="number" && n>=0 && n<12;}); } }catch(e){ seen = []; }
   toName = safeRead(KEY_TO, DEFAULT_TO);
   fromName = safeRead(KEY_FROM, DEFAULT_FROM);
 
